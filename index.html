@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow">
+<title>Открытка</title>
+<link rel="preload" href="front.jpg" as="image">
+<link rel="preload" href="back.jpg" as="image">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#000}
+body{
+  --screen-height:100vh;
+  --card-width:84vw;
+  --edge-y:max(16px,env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));
+  --edge-x:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  height:var(--screen-height);
+  min-height:0;
+  display:grid;
+  place-items:center;
+  padding:var(--edge-y) var(--edge-x);
+  overflow:hidden;
+}
+@supports(height:100dvh){body{--screen-height:100dvh}}
+@media(min-width:600px){body{--card-width:min(76vw,640px)}}
+@media(min-width:1100px){body{--card-width:clamp(600px,46vw,660px)}}
+@media(orientation:landscape) and (max-height:520px){body{--card-width:72vw}}
+.card{
+  appearance:none;-webkit-appearance:none;display:block;position:relative;
+  width:min(var(--card-width),100%,calc(var(--screen-height) * .75 * 1.393));
+  aspect-ratio:1.393;
+  min-width:0;margin:0;padding:0;border:0;background:transparent;
+  cursor:pointer;perspective:1600px;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.card:focus-visible{outline:2px solid #fff;outline-offset:8px}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,.68,.22,1);will-change:transform}
+.card[aria-pressed="true"] .inner{transform:rotateY(180deg)}
+.face{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden;user-select:none;-webkit-user-drag:none}
+.back{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<button type="button" class="card" aria-label="Перевернуть открытку" aria-pressed="false">
+<span class="inner">
+<img class="face front" src="front.jpg" alt="Рисунок лошадки и цветка" draggable="false">
+<img class="face back" src="back.jpg" alt="Рукописное письмо на обратной стороне открытки" draggable="false">
+</span>
+</button>
+<script>
+const card=document.querySelector('.card');
+card.addEventListener('click',()=>{const flipped=card.getAttribute('aria-pressed')==='true';card.setAttribute('aria-pressed',String(!flipped));card.setAttribute('aria-label',flipped?'Перевернуть открытку':'Вернуться к рисунку');});
+</script>
+</body>
+</html>
