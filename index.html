@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex,nofollow">
-<title>Открытка</title>
+<title>Открытки</title>
 <link rel="canonical" href="https://dgaraaa.github.io/otrytka/">
 <script>
 (() => {
@@ -17,52 +17,86 @@
 })();
 </script>
 <link rel="preload" href="front.jpg" as="image">
-<link rel="preload" href="back.jpg" as="image">
+<link rel="preload" href="front-02.jpg" as="image">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#000}
+html,body{margin:0;min-height:100%;background:#000;color:#fff}
 body{
-  --screen-height:100vh;
-  --card-width:84vw;
-  --edge-y:max(16px,env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));
-  --edge-x:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
-  height:var(--screen-height);
-  min-height:0;
-  display:grid;
-  place-items:center;
-  padding:var(--edge-y) var(--edge-x);
-  overflow:hidden;
+  min-height:100vh;min-height:100dvh;
+  display:grid;place-items:center;
+  padding:max(24px,env(safe-area-inset-top),env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left),env(safe-area-inset-right));
 }
-@supports(height:100dvh){body{--screen-height:100dvh}}
-@media(min-width:600px){body{--card-width:min(76vw,640px)}}
-@media(min-width:1100px){body{--card-width:clamp(600px,46vw,660px)}}
-@media(orientation:landscape) and (max-height:520px){body{--card-width:72vw}}
+.archive{
+  --cols:12;
+  --rows:8;
+  width:min(88vw,1060px,calc((100vh - 60px) * 1.65));
+  width:min(88vw,1060px,calc((100dvh - 60px) * 1.65));
+  aspect-ratio:1.65;
+  display:grid;
+  grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  grid-template-rows:repeat(var(--rows),minmax(0,1fr));
+  position:relative;
+  isolation:isolate;
+}
+.archive::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.25) 0.9px,transparent 1.35px);
+  background-size:calc(100% / var(--cols)) calc(100% / var(--rows));
+}
 .card{
   appearance:none;-webkit-appearance:none;display:block;position:relative;
-  width:min(var(--card-width),100%,calc(var(--screen-height) * .75 * 1.393));
-  aspect-ratio:1.393;
-  min-width:0;margin:0;padding:0;border:0;background:transparent;
+  width:100%;min-width:0;aspect-ratio:var(--ratio);
+  align-self:center;
+  margin:0;padding:0;border:0;background:transparent;
   cursor:pointer;perspective:1600px;touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
 }
-.card:focus-visible{outline:2px solid #fff;outline-offset:8px}
+.card--first{--ratio:1.393;grid-column:2/7;grid-row:2/7;align-self:start}
+.card--second{--ratio:1.45;grid-column:8/12;grid-row:4/9;align-self:start}
+.card:focus-visible{outline:2px solid #fff;outline-offset:7px}
 .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,.68,.22,1);will-change:transform}
 .card[aria-pressed="true"] .inner{transform:rotateY(180deg)}
 .face{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden;user-select:none;-webkit-user-drag:none}
 .back{transform:rotateY(180deg)}
+@media(max-width:1099px) and (orientation:portrait){
+  .archive{--cols:6;width:min(87vw,760px);aspect-ratio:1.02}
+  .card--first{grid-column:1/5;grid-row:1/5;align-self:center}
+  .card--second{grid-column:3/7;grid-row:5/9;align-self:center;width:92%;justify-self:end}
+}
+@media(max-width:599px) and (orientation:portrait){
+  .archive{--cols:4;width:min(88vw,480px);aspect-ratio:.77}
+  .card--first{grid-column:1/5;grid-row:1/5;width:91%;justify-self:start}
+  .card--second{grid-column:1/5;grid-row:5/9;width:80%;justify-self:end}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .archive{width:min(88vw,calc((100vh - 38px)*1.9));width:min(88vw,calc((100dvh - 38px)*1.9));aspect-ratio:1.9}
+}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 </style>
 </head>
 <body>
-<button type="button" class="card" aria-label="Перевернуть открытку" aria-pressed="false">
+<main class="archive" aria-label="Личный архив открыток">
+<button type="button" class="card card--first" aria-label="Перевернуть первую открытку" aria-pressed="false" data-number="первую">
 <span class="inner">
 <img class="face front" src="front.jpg" alt="Рисунок лошадки и цветка" draggable="false">
-<img class="face back" src="back.jpg" alt="Рукописное письмо на обратной стороне открытки" draggable="false">
+<img class="face back" src="back.jpg" alt="Рукописное письмо на обратной стороне" draggable="false">
 </span>
 </button>
+<button type="button" class="card card--second" aria-label="Перевернуть вторую открытку" aria-pressed="false" data-number="вторую">
+<span class="inner">
+<img class="face front" src="front-02.jpg" alt="Чёрный рисованный зверь" draggable="false">
+<img class="face back" src="back-02.jpg" alt="Рукописная записка с отпечатком губ" draggable="false">
+</span>
+</button>
+</main>
 <script>
-const card=document.querySelector('.card');
-card.addEventListener('click',()=>{const flipped=card.getAttribute('aria-pressed')==='true';card.setAttribute('aria-pressed',String(!flipped));card.setAttribute('aria-label',flipped?'Перевернуть открытку':'Вернуться к рисунку');});
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => {
+    const flipped = card.getAttribute('aria-pressed') === 'true';
+    card.setAttribute('aria-pressed', String(!flipped));
+    card.setAttribute('aria-label', (flipped ? 'Перевернуть ' : 'Вернуть ') + card.dataset.number + ' открытку');
+  });
+});
 </script>
 </body>
 </html>
